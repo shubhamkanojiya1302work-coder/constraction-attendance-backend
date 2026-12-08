@@ -1,8 +1,3 @@
-//1. import everything from the user model as one object:  import * as User from "...js"
-// 2. export an async controller getWorkers (req, res)
-//    2a. await User.findAllWorkers() and store it
-//    2b. send the workers as JSON
-
 import {
   findAllWorkers,
   findWorkerById,
@@ -12,31 +7,27 @@ import {
   activateWorker,
 } from "../models/user_main.js";
 
-import { workerSchema } from "../validator/workerValidator.js";
-const MAX_DB_INTEGER = 2147483647;
+import {parseId} from "../validator/idValidator.js"
+import { workerSchema,
+  formatZodError
+ } from "../validator/workerValidator.js";
+
 
 export const getWorkers = async (req, res) => {
   const workerData = await findAllWorkers();
   res.json(workerData);
 };
 
-export const parseWorkerId = (id) => {
-  const cleanId = Number(id);
 
-  if (!Number.isInteger(cleanId) || cleanId <= 0 || cleanId > MAX_DB_INTEGER) {
-    return null;
-  }
-  return cleanId;
-};
 
 export const getWorkerById = async (req, res) => {
-  const id = parseWorkerId(req.params.id);
+  const id = parseId(req.params.id);
   if (id === null) {
-    return res.status(400).json({ message: "Invalid worker id" });
+    return res.status(400).json({ message: "invalid worker id" });
   }
   const getData = await findWorkerById(id);
   if (!getData) {
-    return res.status(404).json({ message: "worker not Found" });
+    return res.status(404).json({ message: "Worker not found" });
   }
   res.json(getData);
 };
@@ -45,7 +36,7 @@ export const createWorkerHandler = async (req, res) => {
   const workerResult = workerSchema.safeParse(req.body ?? {});
   if (!workerResult.success) {
     const error1 = workerResult.error.issues
-    return res.status(400).json({ message: "validation Failed" ,error: error1.map((i)=>({field: i.path.join("."),message: i.message  })) });
+    return res.status(400).json({ message: "Validation Failed" ,errors: formatZodError(error1)});
   }
   try {
     const validateData = workerResult.data;
@@ -66,22 +57,15 @@ export const createWorkerHandler = async (req, res) => {
 };
 
 export const updateWorkerHandler = async (req, res) => {
-  const id = parseWorkerId(req.params.id);
+  const id = parseId(req.params.id);
   if (id === null) {
-    return res.status(400).json({ message: "Invalid worker Id" });
+    return res.status(400).json({ message: "invalid worker id" });
   }
-  // const { name, phone, trade } = req.body ?? {};
-  // const cleanName = name?.trim();
-  // const cleanPhone = phone?.trim();
-  // const cleanTrade = trade?.trim();
-  // if (!cleanName || !cleanTrade) {
-  //   return res.status(400).json({ message: "Name and trade are required" });
-  // }
   const workerResult = workerSchema.safeParse(req.body ?? {} )
   if (!workerResult.success)
   {
     const error1 = workerResult.error.issues;
-    return res.status(400).json({message:"Validation Fail", error:error1.map((i)=>({field: i.path.join("."),message: i.message }))})
+    return res.status(400).json({message:"Validation Failed", errors: formatZodError(error1)})
   
   }
     try {
@@ -92,7 +76,7 @@ export const updateWorkerHandler = async (req, res) => {
         trade: valideData.trade,
     }) ;
     if (!updateUser) {
-      return res.status(404).json({ message: "Worker Not found" });
+      return res.status(404).json({ message: "Worker not found" });
     }
 
     res.status(200).json(updateUser);
@@ -100,35 +84,35 @@ export const updateWorkerHandler = async (req, res) => {
     if (error.code === "23505") {
       return res
         .status(409)
-        .json({ message: "phone already used by other worker" });
+        .json({ message: "A worker with this phone number already exists" });
     }
     throw error;
   }
 };
 
 export const deactivateWorkerHandler = async (req, res) => {
-  const id = parseWorkerId(req.params.id);
+  const id = parseId(req.params.id);
   if (id === null) {
-    return res.status(400).json({ message: "Invalid worker id" });
+    return res.status(400).json({ message: "invalid worker id" });
   }
 
   const deactivateWorkerStatus = await deactivateWorker(id);
   if (!deactivateWorkerStatus) {
-    return res.status(404).json({ message: "worker not found" });
+    return res.status(404).json({ message: "Worker not found" });
   }
 
   res.status(200).json(deactivateWorkerStatus);
 };
 
 export const activateWorkerHandler = async (req, res) => {
-  const id = parseWorkerId(req.params.id);
+  const id = parseId(req.params.id);
   if (id === null) {
-    return res.status(400).json({ message: "Invalid worker id" });
+    return res.status(400).json({ message: "invalid worker id" });
   }
 
   const activateWorkerStatus = await activateWorker(id);
   if (!activateWorkerStatus) {
-    return res.status(404).json({ message: "Worker Not Found" });
+    return res.status(404).json({ message: "Worker not found" });
   }
 
   res.status(200).json(activateWorkerStatus);

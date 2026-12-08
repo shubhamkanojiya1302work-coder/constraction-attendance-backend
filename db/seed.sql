@@ -15,3 +15,16 @@ VALUES
 
     -- 1 Supervisor
     ('Sneha Joshi', '9000000004', 'supervisor', NULL);
+
+
+
+
+INSERT INTO sites (
+    site_name,
+    site_location,
+    is_active
+)
+VALUES
+    ('Green World', 'Vitawa Kalwa', TRUE),
+    ('ASHAR ARIZE', 'KALWA STATION', TRUE),
+    ('SAITARA HEIGHTS', 'Near Fish Market Station Road Kalwa West', TRUE);
