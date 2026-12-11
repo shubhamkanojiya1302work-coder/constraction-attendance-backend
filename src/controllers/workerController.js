@@ -8,9 +8,8 @@ import {
 } from "../models/user_main.js";
 
 import {parseId} from "../validator/idValidator.js"
-import { workerSchema,
-  formatZodError
- } from "../validator/workerValidator.js";
+import { formatZodError } from "../validator/zod.js";
+import { workerSchema} from "../validator/workerValidator.js";
 
 
 export const getWorkers = async (req, res) => {
@@ -27,7 +26,7 @@ export const getWorkerById = async (req, res) => {
   }
   const getData = await findWorkerById(id);
   if (!getData) {
-    return res.status(404).json({ message: "Worker not found" });
+    return res.status(404).json({ message: "worker not found" });
   }
   res.json(getData);
 };
@@ -36,7 +35,7 @@ export const createWorkerHandler = async (req, res) => {
   const workerResult = workerSchema.safeParse(req.body ?? {});
   if (!workerResult.success) {
     const error1 = workerResult.error.issues
-    return res.status(400).json({ message: "Validation Failed" ,errors: formatZodError(error1)});
+    return res.status(400).json({ message: "validation Failed" ,errors: formatZodError(error1)});
   }
   try {
     const validateData = workerResult.data;
@@ -65,7 +64,7 @@ export const updateWorkerHandler = async (req, res) => {
   if (!workerResult.success)
   {
     const error1 = workerResult.error.issues;
-    return res.status(400).json({message:"Validation Failed", errors: formatZodError(error1)})
+    return res.status(400).json({message:"validation Failed", errors: formatZodError(error1)})
   
   }
     try {
@@ -76,7 +75,7 @@ export const updateWorkerHandler = async (req, res) => {
         trade: valideData.trade,
     }) ;
     if (!updateUser) {
-      return res.status(404).json({ message: "Worker not found" });
+      return res.status(404).json({ message: "worker not found" });
     }
 
     res.status(200).json(updateUser);
@@ -98,7 +97,7 @@ export const deactivateWorkerHandler = async (req, res) => {
 
   const deactivateWorkerStatus = await deactivateWorker(id);
   if (!deactivateWorkerStatus) {
-    return res.status(404).json({ message: "Worker not found" });
+    return res.status(404).json({ message: "worker not found" });
   }
 
   res.status(200).json(deactivateWorkerStatus);
@@ -112,7 +111,7 @@ export const activateWorkerHandler = async (req, res) => {
 
   const activateWorkerStatus = await activateWorker(id);
   if (!activateWorkerStatus) {
-    return res.status(404).json({ message: "Worker not found" });
+    return res.status(404).json({ message: "worker not found" });
   }
 
   res.status(200).json(activateWorkerStatus);

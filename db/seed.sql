@@ -22,9 +22,10 @@ VALUES
 INSERT INTO sites (
     site_name,
     site_location,
-    is_active
+    access_code,
+    supervisor_id
 )
 VALUES
-    ('Green World', 'Vitawa Kalwa', TRUE),
-    ('ASHAR ARIZE', 'KALWA STATION', TRUE),
-    ('SAITARA HEIGHTS', 'Near Fish Market Station Road Kalwa West', TRUE);
+    ('Green World', 'Vitawa Kalwa', '4321', NULL),
+    ('ASHAR ARIZE', 'KALWA STATION','5212', NULL),
+    ('SAITARA HEIGHTS', 'Near Fish Market Station Road Kalwa West','5321',5);
