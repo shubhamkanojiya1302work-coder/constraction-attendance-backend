@@ -9,3 +9,13 @@ const dbQuery = await pool.query(
 );
 return dbQuery.rows[0];
 }
+
+export const findTodaysPunc = async ({workerId,punchType}) =>{
+  const dbQuery = await pool.query(`
+    SELECT id, worker_id,site_id,punch_type,punched_at,work_date
+    FROM punches
+    WHERE worker_id = $1 AND punch_type = $2
+    AND work_date = (NOW() AT TIME ZONE 'Asia/Kolkata')::DATE
+    `,[workerId,punchType]);
+  return dbQuery.rows[0];
+}
