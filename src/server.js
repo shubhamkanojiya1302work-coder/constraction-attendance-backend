@@ -12,14 +12,13 @@ const startServer = async() => {
         
         const dbTime = await checkConnection();
         logger.info(`Databases connected at ${dbTime}`);
-        // console.log(`Databases connected at ${dbTime}`);
+        
         app.listen(port , ()=>{
-            logger.info(`server is running on port ${port}`);
-            // console.log(`server is running on port ${port}`);
+            logger.info(`server is running on port ${port}`);               
         });
    }
    catch(error){    
-    logger.falat({err:error},"failed to start");
+    logger.fatal({err:error},"failed to start");
     console.error(error);
     process.exit(1);
    }
