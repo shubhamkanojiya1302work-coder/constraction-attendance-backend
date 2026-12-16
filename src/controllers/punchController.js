@@ -96,14 +96,6 @@ export const checkOutHandler = async (req,res)=>{
     throw error;    
   }
 }
-
-// export async myLogHandler (req, res)
-//   // TODO: take workerId from the session after login
-//   1. parseId(req.query.workerId) → null → 400 "Invalid worker id"
-//   2. findWorkerById → not found → 404 "Worker not found"
-//   3. const punches = await findPunchesByWorker(id)
-//   4. respond 200 with the list (an empty list is fine: a new worker has no history yet)
-
 export const myLogHandler = async (req, res) => {
   const id = parseId(req.query.workerId);
   if (id === null) {

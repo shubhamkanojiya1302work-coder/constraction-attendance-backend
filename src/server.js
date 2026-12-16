@@ -19,7 +19,6 @@ const startServer = async() => {
    }
    catch(error){    
     logger.fatal({err:error},"failed to start");
-    console.error(error);
     process.exit(1);
    }
 }
