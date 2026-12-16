@@ -14,8 +14,7 @@ export const workerSchema = z.object({
     .max(100,"Name must be atmost 100 character"),
     trade: z.string({invalid_type_error:"trade must be text",required_error:"Trade is an required field"}).trim().min(1,"trade is required field")
     .max(50,"Trade must be atmost 50 character"),
-    phone: z.string({}).trim().nullish()
-    .refine((v)=> !v || /^\d{10}$/.test(v),{message:"phone must be exactly 10 digits"})
-    .transform((v) => v || null)
+    phone: z.string({invalid_type_error:"phone must be text",required_error:"Phone is an required field"}).trim()
+    .regex(/^\d{10}$/,"phone must be exactly 10 digits")
 
 })
