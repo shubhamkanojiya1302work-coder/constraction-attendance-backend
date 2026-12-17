@@ -15,6 +15,7 @@ Package manager is **Yarn 4** (`packageManager: yarn@4.18.1`) with `nodeLinker: 
 - `yarn install` — install dependencies
 - `yarn dev` — run with nodemon (auto-restart) on `src/server.js`
 - `yarn start` — run with plain node
+- `node scripts/setPin.js <phone> <pin>` — store a user's 4-digit PIN as a bcrypt hash in `user_main.pin_hash`
 
 There is no test runner, linter, or build step configured yet.
 
