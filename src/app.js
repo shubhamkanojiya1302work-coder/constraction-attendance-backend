@@ -10,6 +10,7 @@ import healthRouter from "./routes/healthRouter.js";
 import workerRouter from "./routes/workerRouter.js";
 import siteRouter from "./routes/siteRouter.js";
 import punchRouter from "./routes/punchRouter.js";
+import authRouter from "./routes/authRouter.js"
 const PgSession = connectPgSimple(session);
 const app = express();
 
@@ -35,7 +36,8 @@ app.use(
 app.use("/api",healthRouter); //use this /api
 app.use("/api/workers",workerRouter);
 app.use("/api/sites",siteRouter);
-app.use("/api/punches",punchRouter)
+app.use("/api/punches",punchRouter);
+app.use("/api/auth", authRouter)
 app.use(notFound);
 app.use(errorHandler);
 
